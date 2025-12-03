@@ -22,14 +22,12 @@ namespace lumabong_Disney_Movie_Character_Tracking_System
             {
                 Console.Clear();
                 Console.WriteLine("   DISNEY MOVIE CHARACTER TRACKING SYSTEM");
-                Console.WriteLine("===============================================");
                 Console.WriteLine("[1] Display All Characters");
                 Console.WriteLine("[2] Add New Character");
                 Console.WriteLine("[3] Edit Character");
                 Console.WriteLine("[4] Remove Character");
                 Console.WriteLine("[5] Search Character");
                 Console.WriteLine("[6] Exit");
-                Console.WriteLine("===============================================");
                 Console.Write("Enter your choice: ");
 
                 bool valid = int.TryParse(Console.ReadLine(), out choice);
@@ -127,7 +125,7 @@ namespace lumabong_Disney_Movie_Character_Tracking_System
             string movie = Console.ReadLine().Trim();
 
             //I use AI to this
-            Console.Write("Enter Role (Hero/Sidekick/Supporting/Villain): ");
+            Console.Write("Enter Role (Protagonist/Antagonist/Sidekick/Supporting): ");
             string role = Console.ReadLine().Trim();
 
             switch (ValidateRole(role))
@@ -304,10 +302,10 @@ namespace lumabong_Disney_Movie_Character_Tracking_System
         {
             switch (role.ToLower())
             {
-                case "Hero":
+                case "Protagonist":
+                case "Antagonist":
                 case "Sidekick":
                 case "Supporting":
-                case "Villain":
                     return true;
 
                 default:
